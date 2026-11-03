@@ -1,0 +1,6 @@
+# Keep the build tag consistent with the spoofed stock fingerprint
+# (lineage_yuechu.mk). recovery concatenates every partition's build.prop into
+# /prop.default, and the last ro.build.tags= wins there, so the product copy has
+# to carry the same value as system.prop or user-variant OTAs fail recovery's
+# post-build tag check.
+ro.build.tags=release-keys
