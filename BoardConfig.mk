@@ -51,3 +51,7 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 # Inherit the proprietary files
 include vendor/xiaomi/yuechu/BoardConfigVendor.mk
 include vendor/xiaomi/miuicamera-yuechu/BoardConfig.mk
+
+# MindTheGapps ships prebuilt .so files that are copied as plain product files
+# (see gapps.mk); allow ELF prebuilts in PRODUCT_COPY_FILES for that payload.
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
