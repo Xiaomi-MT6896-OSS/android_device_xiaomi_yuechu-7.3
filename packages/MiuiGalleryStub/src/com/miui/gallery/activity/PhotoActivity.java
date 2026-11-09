@@ -11,6 +11,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.graphics.RectF;
 import android.graphics.drawable.BitmapDrawable;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -182,10 +183,24 @@ public class PhotoActivity extends Activity {
         updateEditButton();
         mView.clear();
         new Thread(() -> {
+            // The camera hands us the photo right after the shutter, while the
+            // MediaStore row can still be pending and the JPEG still being
+            // finalised (EXIF orientation not flushed yet).  Retry briefly
+            // instead of showing a half written file.
             Bitmap bitmap = decode(uri);
+            for (int i = 0; bitmap == null && i < 3 && isPending(uri); i++) {
+                try {
+                    Thread.sleep(400);
+                } catch (InterruptedException ignored) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+                bitmap = decode(uri);
+            }
+            final Bitmap result = bitmap;
             runOnUiThread(() -> {
-                if (bitmap != null) {
-                    mView.setPhoto(bitmap);
+                if (result != null) {
+                    mView.setPhoto(result);
                     updateCounter();
                 } else if (!mAskedForPermission && !hasReadPermission()) {
                     mAskedForPermission = true;
@@ -196,6 +211,15 @@ public class PhotoActivity extends Activity {
                 }
             });
         }, "photo-load").start();
+    }
+
+    private boolean isPending(Uri uri) {
+        try (Cursor c = getContentResolver().query(uri,
+                new String[]{MediaStore.Images.Media.IS_PENDING}, null, null, null)) {
+            return c != null && c.moveToFirst() && c.getInt(0) != 0;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private void updateCounter() {
@@ -226,12 +250,76 @@ public class PhotoActivity extends Activity {
             }
             BitmapFactory.Options opts = new BitmapFactory.Options();
             opts.inSampleSize = sample;
+            Bitmap decoded;
             try (InputStream in = getContentResolver().openInputStream(uri)) {
-                return in == null ? null : BitmapFactory.decodeStream(in, null, opts);
+                decoded = in == null ? null : BitmapFactory.decodeStream(in, null, opts);
             }
+            if (decoded == null) {
+                return null;
+            }
+            // BitmapFactory ignores the EXIF orientation, so a portrait photo
+            // whose pixels are stored sideways is shown rotated by 90 degrees.
+            return applyOrientation(decoded, readOrientation(uri));
         } catch (Exception e) {
             Log.w(TAG, "decode failed for " + uri, e);
             return null;
+        }
+    }
+
+    /** EXIF orientation of {@code uri}, or ORIENTATION_NORMAL when unavailable. */
+    private int readOrientation(Uri uri) {
+        try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) {
+                return ExifInterface.ORIENTATION_NORMAL;
+            }
+            return new ExifInterface(in)
+                    .getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
+        } catch (Exception e) {
+            Log.w(TAG, "exif read failed for " + uri, e);
+            return ExifInterface.ORIENTATION_NORMAL;
+        }
+    }
+
+    /** Rotates/flips a decoded bitmap so it is displayed upright. */
+    private static Bitmap applyOrientation(Bitmap bitmap, int orientation) {
+        Matrix matrix = new Matrix();
+        switch (orientation) {
+            case ExifInterface.ORIENTATION_ROTATE_90:
+                matrix.postRotate(90);
+                break;
+            case ExifInterface.ORIENTATION_ROTATE_180:
+                matrix.postRotate(180);
+                break;
+            case ExifInterface.ORIENTATION_ROTATE_270:
+                matrix.postRotate(270);
+                break;
+            case ExifInterface.ORIENTATION_FLIP_HORIZONTAL:
+                matrix.postScale(-1, 1);
+                break;
+            case ExifInterface.ORIENTATION_FLIP_VERTICAL:
+                matrix.postScale(1, -1);
+                break;
+            case ExifInterface.ORIENTATION_TRANSPOSE:
+                matrix.postRotate(90);
+                matrix.postScale(-1, 1);
+                break;
+            case ExifInterface.ORIENTATION_TRANSVERSE:
+                matrix.postRotate(270);
+                matrix.postScale(-1, 1);
+                break;
+            default:
+                return bitmap;
+        }
+        try {
+            Bitmap upright = Bitmap.createBitmap(bitmap, 0, 0,
+                    bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+            if (upright != bitmap) {
+                bitmap.recycle();
+            }
+            return upright;
+        } catch (IllegalArgumentException | OutOfMemoryError e) {
+            Log.w(TAG, "orientation transform failed", e);
+            return bitmap;
         }
     }
 
