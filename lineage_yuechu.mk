@@ -20,7 +20,7 @@ PRODUCT_SOURCE_ROOT_DIRS += -device/xiaomi/pearl -vendor/xiaomi/pearl
 PRODUCT_DEVICE := yuechu
 PRODUCT_NAME := lineage_yuechu
 PRODUCT_BRAND := Xiaomi
-PRODUCT_MODEL := 23046PNC9C
+PRODUCT_MODEL := Xiaomi Civi 3
 PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_SYSTEM_NAME := yuechu

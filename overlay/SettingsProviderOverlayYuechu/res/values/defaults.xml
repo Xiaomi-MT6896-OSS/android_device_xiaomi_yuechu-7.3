@@ -5,6 +5,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL-->
-    <string name="def_device_name_simple">Redmi Note 12T Pro</string>
+    <!-- Default for Settings.Global.DEVICE_NAME $1=MODEL -->
+    <!-- yuechu is the Xiaomi Civi 3 (23046PNC9C), not the Redmi Note 12T Pro. -->
+    <string name="def_device_name_simple">Xiaomi Civi 3</string>
 </resources>
