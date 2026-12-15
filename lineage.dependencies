@@ -1,10 +1,10 @@
 [
   {
-    "repository": "Xiaomi-MT6896-OSS/android_device_xiaomi_mt6895-common",
+    "repository": "Xiaomi-MT6896-OSS/android_device_xiaomi_mt6895-common-7.3",
     "target_path": "device/xiaomi/mt6895-common"
   },
   {
-    "repository": "Xiaomi-MT6896-OSS/android_vendor_xiaomi_yuechu",
+    "repository": "Xiaomi-MT6896-OSS/android_vendor_xiaomi_yuechu-7.3",
     "target_path": "vendor/xiaomi/yuechu"
   }
 ]
