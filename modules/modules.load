@@ -91,8 +91,11 @@ mtk-scp-vow.ko
 cmdq-sec-drv.ko
 cmdq-test.ko
 btif_drv.ko
+bt_drv_6895.ko
 connadp.ko
 connscp.ko
+wmt_chrdev_wifi_connac2.ko
+wlan_drv_gen4m_6895.ko
 mtk_hcp.ko
 mtk-ipesys-me.ko
 mtk_imgsys_v4l2.ko
