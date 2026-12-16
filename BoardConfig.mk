@@ -27,7 +27,8 @@ TARGET_SCREEN_DENSITY := 440
 TARGET_KERNEL_CONFIG := \
 	gki_defconfig \
 	vendor/xiaomi_mt6895.config \
-	vendor/yuechu.config
+	vendor/yuechu.config \
+	vendor/yuechu-7.3.config
 
 # Kernel modules
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.load))
