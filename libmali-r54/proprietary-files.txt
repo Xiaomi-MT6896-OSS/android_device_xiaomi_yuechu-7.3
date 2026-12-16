@@ -1,0 +1,55 @@
+# Mali r54p1 (UK 1.38) GPU userspace stack, taken from the Xiaomi 13T
+# (aristotle, MT6896, OS3.0.302.0) dump.
+#
+# These replace the vendor r32p1 blobs that used to live in
+# device/xiaomi/mt6895-common; the kernel side (mali_kbase r54p1, GED,
+# gpueb, gpufreq) is built from source in the 7.3 kernel tree.
+#
+# Both ABIs: the product is hybrid (zygote64_32).
+
+# CSF firmware (UK 1.38); r54 has no *_reload copy
+vendor/firmware/mali_csffw.bin
+
+# --- 64-bit driver + MEOW wrappers -------------------------------------
+vendor/lib64/egl/mt6895/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so
+vendor/lib64/egl/libGLES_meow.so
+vendor/lib64/egl/libMEOW_data.so
+vendor/lib64/egl/libMEOW_gift.so
+vendor/lib64/egl/libMEOW_mfrc_ext.so
+vendor/lib64/egl/libMEOW_qt.so
+vendor/lib64/egl/libMEOW_trace.so
+
+# --- 64-bit MTK/ARM support libraries ----------------------------------
+vendor/lib64/libged.so
+vendor/lib64/mt6895/libmtk_mali_user.so;SYMLINK=vendor/lib64/libmtk_mali_user.so
+vendor/lib64/libgpud.so
+
+# --- 64-bit dependencies the r54 blobs need and the r32 stack did not --
+vendor/lib64/mt6895/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V5-ndk.so
+vendor/lib64/mt6895/arm.mali.platform-V2-ndk.so;SYMLINK=vendor/lib64/arm.mali.platform-V2-ndk.so
+vendor/lib64/mt6895/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib64/libarm_mali_config_sysprops.so
+vendor/lib64/mt6895/libarm_egl_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_egl_properties_sysprop.so
+vendor/lib64/mt6895/libarm_gralloc_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_gralloc_properties_sysprop.so
+
+# --- ArcSoft MFSR built with Mali Valhall r54 OpenCL program binaries ---
+vendor/lib64/libarcsoft_mf_superresolution.so
+
+# --- 32-bit driver + MEOW wrappers -------------------------------------
+vendor/lib/egl/mt6895/libGLES_mali.so;SYMLINK=vendor/lib/egl/libGLES_mali.so
+vendor/lib/egl/libGLES_meow.so
+vendor/lib/egl/libMEOW_gift.so
+vendor/lib/egl/libMEOW_mfrc_ext.so
+vendor/lib/egl/libMEOW_qt.so
+vendor/lib/egl/libMEOW_trace.so
+
+# --- 32-bit MTK/ARM support libraries ----------------------------------
+vendor/lib/libged.so
+vendor/lib/libgpud.so
+vendor/lib/mt6895/libmtk_mali_user.so;SYMLINK=vendor/lib/libmtk_mali_user.so
+
+# --- 32-bit dependencies ------------------------------------------------
+vendor/lib/mt6895/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib/arm.graphics-V5-ndk.so
+vendor/lib/mt6895/arm.mali.platform-V2-ndk.so;SYMLINK=vendor/lib/arm.mali.platform-V2-ndk.so
+vendor/lib/mt6895/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib/libarm_mali_config_sysprops.so
+vendor/lib/mt6895/libarm_egl_properties_sysprop.so;SYMLINK=vendor/lib/libarm_egl_properties_sysprop.so
+vendor/lib/mt6895/libarm_gralloc_properties_sysprop.so;SYMLINK=vendor/lib/libarm_gralloc_properties_sysprop.so

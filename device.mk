@@ -100,8 +100,8 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, vendor/xiaomi/yuechu/yuechu-vendor.mk)
 
 # Mali r54p1 GPU userspace from the Xiaomi 13T (replaces the r32p1 stack)
-$(call inherit-product, device/xiaomi/libmali-r54/libmali-r54.mk)
-$(call inherit-product, vendor/xiaomi/libmali-r54/libmali-r54-vendor.mk)
+$(call inherit-product, device/xiaomi/yuechu/libmali-r54/libmali-r54.mk)
+$(call inherit-product, vendor/xiaomi/yuechu/libmali-r54/libmali-r54-vendor.mk)
 
 # Camera decision configs (read by libcom.xiaomi.mizone; missing from the blob set)
 PRODUCT_COPY_FILES += \
