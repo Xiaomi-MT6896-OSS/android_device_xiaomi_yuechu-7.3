@@ -1,6 +1,5 @@
 spmi-mtk-mpu.ko
-rpmb.ko
-rpmb-mtk.ko
+rpmb-core.ko
 clk-dbg-mt6895.ko
 nxp_i2c.ko
 p73.ko
@@ -135,7 +134,7 @@ hf_manager.ko
 sensorhub.ko
 clk-disable-unused.ko
 mtk-pm-domain-disable-unused.ko
-haptic_aw8624.ko
+haptic.ko
 xiaomi_touch.ko
 mi_thermal_interface.ko
 arm_dsu_pmu.ko
@@ -145,7 +144,6 @@ mtk-swpm-dbg-v6895.ko
 jpeg-driver.ko
 mtk_ccd_remoteproc.ko
 ccd_rpmsg.ko
-v4l2-fwnode.ko
 imgsensor-glue.ko
 imgsensor.ko
 camera_eeprom.ko
