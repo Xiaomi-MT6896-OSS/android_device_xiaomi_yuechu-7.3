@@ -32,6 +32,11 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 # ROM Flags
 WITH_GMS := false
 
+# The ACK 7.3 kernel is newer than the kernel requirements known to the
+# Android 17 VINTF matrices (which stop at 6.18). Skip the OTA kernel
+# compatibility check until the platform provides 7.3 kernel matrices.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
 # Animation
 PERF_ANIM_OVERRIDE := true
 
