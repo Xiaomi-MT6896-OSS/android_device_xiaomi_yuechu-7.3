@@ -45,12 +45,6 @@ TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
-# Optional temporary helper recovery image for installing file-based GApps
-# packages.  This must never be enabled for the shipped user OTA.
-ifeq ($(YUECHU_GAPPS_HELPER),true)
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/helper
-endif
-
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/vintf/dolby_framework_matrix.xml
