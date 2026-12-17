@@ -53,8 +53,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 # Set BUILD_FINGERPRINT variable to be picked up by both system and vendor build.prop
 BUILD_FINGERPRINT := Redmi/yuechu/yuechu:15/AP3A.240905.015.A2/OS3.0.10.0.VMICNXM:user/release-keys
 
-# TEMPORARY: bundle MindTheGapps into the product/system_ext images. The
-# recovery of this device cannot install GApps packages (see gapps.mk for the
-# details), so the payload is baked in instead. Remove this include, gapps.mk
-# and vendor/gapps once recovery-side GApps installation works.
--include device/xiaomi/yuechu/gapps.mk
+# Temporary permissive-recovery helper build only.  Normal user OTA builds must
+# not set YUECHU_GAPPS_HELPER; they keep the recovery domain enforcing and do
+# not trust the MindTheGapps signing key.
+ifeq ($(YUECHU_GAPPS_HELPER),true)
+PRODUCT_EXTRA_RECOVERY_KEYS += device/xiaomi/yuechu/security/mindthegapps
+endif

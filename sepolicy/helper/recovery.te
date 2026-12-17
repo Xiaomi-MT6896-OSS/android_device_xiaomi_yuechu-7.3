@@ -1,0 +1,4 @@
+# Included only for the temporary GApps-flashing recovery helper build
+# (YUECHU_GAPPS_HELPER=true).  The shipped user OTA is built without the flag
+# and keeps the recovery domain enforcing.
+permissive recovery;
